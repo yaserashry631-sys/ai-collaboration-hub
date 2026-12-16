@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Collaboration Hub</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--line:#283653;--text:#edf3ff;--muted:#9aabc8;--accent:#8b9cff;--green:#49d6a2;--red:#ff7788}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1b2a50 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+.shell{max-width:1200px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#8294ff,#50d9c1);display:grid;place-items:center;color:#081326;font-size:24px;font-weight:bold}.brand h1{font-size:21px;margin:0}.brand p{margin:5px 0 0;color:var(--muted);font-size:12px}.badge{border:1px solid var(--line);background:#121a2e;padding:9px 13px;border-radius:30px;color:var(--green);font-size:12px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px}.panel{background:rgba(18,26,46,.94);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font-size:15px}.muted{color:var(--muted);font-size:12px;line-height:1.7}.providers{display:grid;gap:9px}.provider{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px;background:#10182b}.provider input{accent-color:var(--accent);width:17px;height:17px}.pname{font-size:13px;font-weight:bold}.pmeta{font-size:11px;color:var(--muted);margin-top:4px}.status{margin-right:auto;font-size:10px;color:var(--green)}.status.off{color:#ffbf69}.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tab,button{border:1px solid var(--line);background:#17223a;color:var(--text);border-radius:10px;padding:10px 14px;font-size:13px;cursor:pointer}.tab.active,button.primary{background:var(--accent);border-color:var(--accent);color:#091226;font-weight:bold}.tab:focus,button:focus,input:focus,textarea:focus{outline:2px solid #a8b4ff;outline-offset:2px}.room-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.room{height:410px;overflow:auto;background:#0d1527;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}.msg{padding:12px 13px;border-radius:12px;margin:0 0 10px;max-width:94%;line-height:1.7;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{background:#27365b;margin-right:auto}.msg.ai{background:#172640;border:1px solid #2b3c5d;margin-left:auto}.msg.error{background:#3b202c;color:#ffd8df}.msg strong{display:block;font-size:11px;color:#aebcff;margin-bottom:5px}.compose{display:grid;grid-template-columns:1fr auto;gap:9px}textarea,input,select{background:#0c1425;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;min-width:0}textarea{min-height:75px;resize:vertical}.hint{margin-top:12px;padding:12px;border-radius:12px;background:#17243b;color:#bdcbea;font-size:12px;line-height:1.8}.settings{display:none;gap:12px;grid-template-columns:1fr 1fr}.settings.show{display:grid}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wide{grid-column:1/-1}.hidden{display:none!important}.spinner{display:inline-block;width:12px;height:12px;border:2px solid #52618a;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-left:6px}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:800px){.layout{grid-template-columns:1fr}.shell{padding:14px}.room{height:360px}.settings{grid-template-columns:1fr}.top{align-items:flex-start}.badge{display:none}}
+</style></head>
+<body><main class="shell">
+<header class="top"><div class="brand"><div class="logo">✦</div><div><h1>AI Collaboration Hub</h1><p>مركز قيادة وتعاون نماذج الذكاء الاصطناعي</p></div></div><div class="badge">● مساحة تعاون متعددة النماذج</div></header>
+<div class="layout">
+<aside class="panel">
+<h2 class="section-title">النماذج المشاركة <span class="muted" id="count">0 محدد</span></h2>
+<p class="muted">حدد النماذج التي تريد إدخالها إلى غرفة النقاش. حالة الإعداد تظهر بجانب كل نموذج.</p>
+<div class="providers" id="providers"><div class="muted">جارٍ تحميل قائمة النماذج…</div></div>
+<div class="hint">💡 يمكن تشغيل نماذج سحابية عبر API، أو نموذج محلي عبر Ollama. لا تُدخل مفاتيح API داخل هذه الصفحة.</div>
+<div class="actions"><button id="selectAll">تحديد الكل</button><button id="refresh">تحديث الحالة</button></div>
+</aside>
+<section class="panel">
+<div class="room-head"><div><h2 class="section-title" style="margin:0">غرفة النقاش الجماعي</h2><div class="muted">كل نموذج يقرأ مساهمات الآخرين ثم يضيف رأيه.</div></div><button id="settingsBtn">⚙ إعدادات التشغيل</button></div>
+<div class="tabs"><button class="tab active" data-tab="chat">غرفة الدردشة</button><button class="tab" data-tab="settings">إعدادات النقاش</button></div>
+<div id="chatPane">
+<div class="room" id="room" aria-live="polite"><div class="msg ai"><strong>مركز التعاون</strong>مرحباً! اختر النماذج من القائمة، ثم اطرح موضوعاً ليبدأ النقاش بينهم.</div></div>
+<div class="compose"><textarea id="prompt" placeholder="اكتب المهمة أو السؤال الذي تريد من النماذج مناقشته…"></textarea><button class="primary" id="send">ابدأ النقاش ↗</button></div>
+<div class="actions"><button id="clear">مسح سجل الغرفة</button><span class="muted" id="status" aria-live="polite"></span></div>
+</div>
+<div id="settingsPane" class="settings">
+<div class="field"><label>عدد جولات النقاش</label><select id="rounds"><option value="1">جولة واحدة</option><option value="2">جولتان</option><option value="3">3 جولات</option></select></div>
+<div class="field"><label>ترتيب المشاركة</label><select id="order"><option value="selected">حسب ترتيب الاختيار</option></select></div>
+<div class="hint wide">في كل جولة، يرسل النظام سجل النقاش إلى النموذج التالي. التنفيذ الحالي متتابع لضمان أن يقرأ كل نموذج ردود من سبقوه. يمكن تطويره لاحقاً لإضافة مدير ذكي، تصويت، وتلخيص نهائي.</div>
+</div>
+</section></div>
+<p class="muted" style="text-align:center;margin-top:18px">نسخة أولية قابلة للتشغيل محلياً • مفاتيح API تحفظ على الخادم فقط</p>
+</main>
+<script>
+const $=s=>document.querySelector(s);let providers=[],history=[];
+async function loadProviders(){try{const r=await fetch('/api/providers');providers=await r.json();renderProviders()}catch(e){$('#providers').innerHTML='<div class="muted">تعذر الوصول إلى الخادم. شغّل server.js أولاً.</div>'}}
+function renderProviders(){const root=$('#providers');root.innerHTML='';providers.forEach(p=>{const row=document.createElement('label');row.className='provider';row.innerHTML=`<input type="checkbox" value="${p.id}" ${p.configured?'':'disabled'}><div><div class="pname">${p.name}</div><div class="pmeta">${p.model}</div></div><span class="status ${p.configured?'':'off'}">${p.configured?'جاهز':'غير مُعد'}</span>`;root.appendChild(row)});root.querySelectorAll('input').forEach(x=>x.addEventListener('change',count));count()}
+function selected(){return [...document.querySelectorAll('.provider input:checked')].map(x=>x.value)}
+function count(){ $('#count').textContent=selected().length+' محدد' }
+function addMessage(name,content,type='ai'){const el=document.createElement('div');el.className='msg '+type;const strong=document.createElement('strong');strong.textContent=name;el.append(strong,document.createTextNode(content));$('#room').appendChild(el);$('#room').scrollTop=$('#room').scrollHeight}
+$('#send').addEventListener('click',async()=>{const prompt=$('#prompt').value.trim(),parts=selected();if(!prompt)return addMessage('تنبيه','اكتب موضوع النقاش أولاً.','error');if(!parts.length)return addMessage('تنبيه','حدد نموذجاً واحداً مُعدّاً على الأقل.','error');$('#prompt').value='';addMessage('مدير الغرفة',prompt,'user');$('#send').disabled=true;$('#status').innerHTML='<span class="spinner"></span> النماذج تتناقش الآن…';try{const r=await fetch('/api/room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({participants:parts,prompt,rounds:Number($('#rounds').value),history})});const data=await r.json();if(!r.ok)throw new Error(data.error);data.transcript.forEach(m=>{addMessage(m.name,m.content,m.role==='error'?'error':'ai');history.push(m)});history.push({role:'user',name:'مدير الغرفة',content:prompt})}catch(e){addMessage('خطأ',e.message,'error')}finally{$('#send').disabled=false;$('#status').textContent='انتهت الجولة.'}});
+$('#clear').onclick=()=>{history=[];$('#room').innerHTML='';addMessage('مركز التعاون','تم مسح سجل الغرفة. ابدأ نقاشاً جديداً.','ai');$('#status').textContent=''};
+$('#selectAll').onclick=()=>{document.querySelectorAll('.provider input:not(:disabled)').forEach(x=>x.checked=true);count()};
+$('#refresh').onclick=loadProviders;
+function showTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));$('#chatPane').classList.toggle('hidden',t!=='chat');$('#settingsPane').classList.toggle('show',t==='settings')}
+document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>showTab(x.dataset.tab));
+$('#settingsBtn').onclick=()=>showTab('settings');
+loadProviders();
+</script></body></html>
